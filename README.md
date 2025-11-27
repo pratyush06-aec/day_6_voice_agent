@@ -1,214 +1,271 @@
-# AI Voice Agents Challenge - Starter Repository
+🎙️ Day-6-of-Murf-Falcon-AI
 
-Welcome to the **AI Voice Agents Challenge** by [murf.ai](https://murf.ai)!
+🛡️ Fraud Alert Voice Agent (Banking Demo)
 
-## About the Challenge
+Welcome to **Day 6** of the **10 Days of Voice Agents 2025** 🚀!
+Today’s mission: Build a **Fraud Alert Voice Agent** for a fictional bank that identifies suspicious transactions, verifies the customer safely, and updates case status — all through a natural voice conversation.
 
-We just launched **Murf Falcon** – the consistently fastest TTS API, and you're going to be among the first to test it out in ways never thought before!
-
-**Build 10 AI Voice Agents over the course of 10 Days** along with help from our devs and the community champs, and win rewards!
-
-### How It Works
-
-- One task to be provided everyday along with a GitHub repo for reference
-- Build a voice agent with specific personas and skills
-- Post on GitHub and share with the world on LinkedIn!
-
-## Repository Structure
-
-This is a **monorepo** that contains both the backend and frontend for building voice agent applications. It's designed to be your starting point for each day's challenge task.
-
-```
-falcon-tdova-nov25-livekit/
-├── backend/          # LiveKit Agents backend with Murf Falcon TTS
-├── frontend/         # React/Next.js frontend for voice interaction
-├── start_app.sh      # Convenience script to start all services
-└── README.md         # This file
-```
-
-### Backend
-
-The backend is based on [LiveKit's agent-starter-python](https://github.com/livekit-examples/agent-starter-python) with modifications to integrate **Murf Falcon TTS** for ultra-fast, high-quality voice synthesis.
-
-**Features:**
-
-- Complete voice AI agent framework using LiveKit Agents
-- Murf Falcon TTS integration for fastest text-to-speech
-- LiveKit Turn Detector for contextually-aware speaker detection
-- Background voice cancellation
-- Integrated metrics and logging
-- Complete test suite with evaluation framework
-- Production-ready Dockerfile
-
-[→ Backend Documentation](./backend/README.md)
-
-### Frontend
-
-The frontend is based on [LiveKit's agent-starter-react](https://github.com/livekit-examples/agent-starter-react), providing a modern, beautiful UI for interacting with your voice agents.
-
-**Features:**
-
-- Real-time voice interaction with LiveKit Agents
-- Camera video streaming support
-- Screen sharing capabilities
-- Audio visualization and level monitoring
-- Light/dark theme switching
-- Highly customizable branding and UI
-
-[→ Frontend Documentation](./frontend/README.md)
-
-## Quick Start
-
-### Prerequisites
-
-Make sure you have the following installed:
-
-- Python 3.9+ with [uv](https://docs.astral.sh/uv/) package manager
-- Node.js 18+ with pnpm
-- [LiveKit CLI](https://docs.livekit.io/home/cli/cli-setup) (optional but recommended)
-- [LiveKit Server](https://docs.livekit.io/home/self-hosting/local/) for local development
-
-### 1. Clone the Repository
-
-```bash
-git clone <your-repo-url>
-cd falcon-tdova-nov25-livekit
-```
-
-### 2. Backend Setup
-
-```bash
-cd backend
-
-# Install dependencies
-uv sync
-
-# Copy environment file and configure
-cp .env.example .env.local
-
-# Edit .env.local with your credentials:
-# - LIVEKIT_URL
-# - LIVEKIT_API_KEY
-# - LIVEKIT_API_SECRET
-# - MURF_API_KEY (for Falcon TTS)
-# - GOOGLE_API_KEY (for Gemini LLM)
-# - DEEPGRAM_API_KEY (for Deepgram STT)
-
-# Download required models
-uv run python src/agent.py download-files
-```
-
-For LiveKit Cloud users, you can automatically populate credentials:
-
-```bash
-lk cloud auth
-lk app env -w -d .env.local
-```
-
-### 3. Frontend Setup
-
-```bash
-cd frontend
-
-# Install dependencies
-pnpm install
-
-# Copy environment file and configure
-cp .env.example .env.local
-
-# Edit .env.local with the same LiveKit credentials
-```
-
-### 4. Run the Application
-
-#### Install livekit server
-
-```bash
-brew install livekit
-```
-
-You have two options:
-
-#### Option A: Use the convenience script (runs everything)
-
-```bash
-# From the root directory
-chmod +x start_app.sh
-./start_app.sh
-```
-
-This will start:
-
-- LiveKit Server (in dev mode)
-- Backend agent (listening for connections)
-- Frontend app (at http://localhost:3000)
-
-#### Option B: Run services individually
-
-```bash
-# Terminal 1 - LiveKit Server
-livekit-server --dev
-
-# Terminal 2 - Backend Agent
-cd backend
-uv run python src/agent.py dev
-
-# Terminal 3 - Frontend
-cd frontend
-pnpm dev
-```
-
-Then open http://localhost:3000 in your browser!
-
-## Daily Challenge Tasks
-
-Each day, you'll receive a new task that builds upon your voice agent. The tasks will help you:
-
-- Implement different personas and conversation styles
-- Add custom tools and capabilities
-- Integrate with external APIs
-- Build domain-specific agents (customer service, tutoring, etc.)
-- Optimize performance and user experience
-
-**Stay tuned for daily task announcements!**
-
-## Documentation & Resources
-
-- [Murf Falcon TTS Documentation](https://murf.ai/api/docs/text-to-speech/streaming)
-- [LiveKit Agents Documentation](https://docs.livekit.io/agents)
-- [Original Backend Template](https://github.com/livekit-examples/agent-starter-python)
-- [Original Frontend Template](https://github.com/livekit-examples/agent-starter-react)
-
-## Testing
-
-The backend includes a comprehensive test suite:
-
-```bash
-cd backend
-uv run pytest
-```
-
-Learn more about testing voice agents in the [LiveKit testing documentation](https://docs.livekit.io/agents/build/testing/).
-
-## Contributing & Community
-
-This is a challenge repository, but we encourage collaboration and knowledge sharing!
-
-- Share your solutions and learnings on GitHub
-- Post about your progress on LinkedIn
-- Join the [LiveKit Community Slack](https://livekit.io/join-slack)
-- Connect with other challenge participants
-
-## License
-
-This project is based on MIT-licensed templates from LiveKit and includes integration with Murf Falcon. See individual LICENSE files in backend and frontend directories for details.
-
-## Have Fun!
-
-Remember, the goal is to learn, experiment, and build amazing voice AI agents. Don't hesitate to be creative and push the boundaries of what's possible with Murf Falcon and LiveKit!
-
-Good luck with the challenge!
+This is one of the most *realistic* workflows in the challenge so far, involving database lookup, verification, branching flow, and state updates.
 
 ---
 
-Built for the AI Voice Agents Challenge by murf.ai
+✅ **Day 6 Objective**
+
+Build a real-time fraud detection caller that:
+
+✅ Reads a fraud case from a mock database
+✅ Verifies customer identity safely — without sensitive info
+✅ Describes the suspicious transaction
+✅ Asks whether the customer made this transaction
+✅ Branches into *Safe* vs *Fraudulent* flow
+✅ Updates the fraud case JSON entry
+✅ Ends the call with proper confirmation
+
+Everything works **inside the browser using your existing LiveKit voice UI** (telephony optional).
+
+---
+
+🗄️ **Fraud Case Database**
+
+Fraud cases are stored as simple JSON entries:
+
+📍 Path:
+
+```
+shared-data/day6_fraud_cases.json
+```
+
+Example entry:
+
+```json
+{
+  "userName": "John Doe",
+  "securityIdentifier": "12345",
+  "cardEnding": "4242",
+  "transactionName": "ABC Industry",
+  "transactionAmount": "₹7,899",
+  "transactionTime": "2025-01-26 14:32",
+  "transactionCategory": "e-commerce",
+  "transactionLocation": "Mumbai",
+  "transactionSource": "alibaba.com",
+  "verificationQuestion": "What is your favorite color?",
+  "verificationAnswer": "blue",
+  "status": "pending_review",
+  "notes": ""
+}
+```
+
+---
+
+🎭 **Persona — Fraud Detection Officer (Fictional Bank)**
+
+Your agent should sound:
+
+🛡️ Calm
+👔 Professional
+🤝 Reassuring
+🗣️ Clear and slow-paced
+
+It must:
+
+* Introduce itself as the bank’s fraud department
+* Explain that it is contacting the user about a suspicious transaction
+* NEVER ask for sensitive details like PIN, CVV, full card number, passwords
+* Use *only* non-sensitive verification fields (from database)
+
+Example tone:
+
+> “This is a fraud alert call from NovaTrust Bank. Before we proceed, I need to verify one simple detail to ensure I’m speaking with the right customer.”
+
+---
+
+🔁 **Conversation Flow (MVP)**
+
+**1️⃣ Start of Call**
+
+* Agent introduces itself
+* Asks for username
+* Loads fraud case matching username
+
+---
+
+**2️⃣ Verification**
+
+Use the database’s simple question:
+
+> “For verification, may I ask — what is your favorite color?”
+
+If answer matches:
+
+✅ Continue
+
+If wrong:
+
+❌ Respond politely and end the call
+❌ Mark status as `verification_failed`
+
+---
+
+**3️⃣ Explain Transaction**
+
+Agent reads details:
+
+* Merchant
+* Amount
+* Card ending
+* Time & category
+* Source website
+
+Example:
+
+> “We noticed a ₹7,899 purchase at ABC Industry from alibaba.com using your card ending with 4242. Did you make this transaction?”
+
+---
+
+**4️⃣ Ask: Was This You?**
+
+If **Yes → mark case safe**
+
+```json
+"status": "confirmed_safe",
+"notes": "Customer confirmed the transaction."
+```
+
+If **No → mark case fraudulent**
+
+```json
+"status": "confirmed_fraud",
+"notes": "Customer denied the transaction. Card blocked and dispute initiated (simulated)."
+```
+
+---
+
+**5️⃣ End-of-Call Summary**
+
+Agent should summarise:
+
+* The action taken
+* What the customer confirmed
+* Reassurance that the bank will follow up
+
+---
+
+💾 **Data Persistence**
+
+Updated fraud cases are written back to:
+
+```
+shared-data/day6_fraud_cases.json
+```
+
+All updates include:
+
+* New `status`
+* `notes`
+* Timestamp (optional)
+
+---
+
+🧠 **Backend Changes**
+
+Changes inside:
+
+```
+backend/src/agent.py
+```
+
+Added:
+
+✅ Fraud case loader
+➡️ `load_fraud_case()`
+➡️ `save_fraud_case()`
+
+✅ Fraud persona system prompt
+➡️ Professional banking tone
+
+✅ State variables
+➡️ username
+➡️ isVerified
+➡️ fraudCase
+
+✅ Branching logic
+➡️ Verified vs Not Verified
+➡️ Safe vs Fraudulent
+
+---
+
+📡 Voice Pipeline
+
+User 🎤 → **Deepgram STT** → **Gemini reasoning** → **Murf Falcon TTS** → 🔊
+Silero VAD handles turn-taking.
+
+All fully real-time.
+
+---
+
+🔧 Suggested Implementation Steps
+
+1️⃣ Create fraud_cases.json
+2️⃣ Add loader + save helpers
+3️⃣ Add fraud persona prompt
+4️⃣ Add verification logic
+5️⃣ Describe suspicious transaction
+6️⃣ Ask "Was this you?"
+7️⃣ Update case in database
+8️⃣ Test safe-path
+9️⃣ Test fraud-path
+
+---
+
+🧪 **How to Test**
+
+Test Scenario (Safe)
+
+User:
+
+> “My name is John.”
+> “Blue.” (correct answer)
+> “Yes, that was me.”
+
+Agent should:
+✔ Mark case safe
+✔ Summarize
+✔ Save JSON
+
+Test Scenario (Fraudulent)
+
+User:
+
+> “No, I didn’t make that transaction.”
+
+Agent should:
+✔ Mark case fraudulent
+✔ Give next-step guidance
+✔ Save JSON
+
+Test Verification Failure
+
+User:
+
+> “Green.” (wrong answer)
+
+Agent should:
+✔ End call
+✔ Set status to `verification_failed`
+
+---
+
+🚀 **Day 6 of #10DaysofAIVoiceAgents — I Built a Fraud Alert Agent!**
+
+🎯 My agent can now:
+✔ Load fraud cases from a database
+✔ Verify customer identity safely
+✔ Describe suspicious transactions
+✔ Ask for confirmation
+✔ Mark them safe or fraudulent
+✔ Persist updated case data
+
+---
+
+#MurfAI #VoiceAI #LiveKit #Gemini #AIAgents
+#FraudDetection #BankingAI #BuildInPublic #TTS #STT #GenAI
